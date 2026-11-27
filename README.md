@@ -2,8 +2,8 @@
 ### Sistem Rekomendasi Makanan Berdasarkan Kebutuhan Kalori dan Tujuan Diet
 
 # Identitas 
-Nama  : Metha Ayu Kirani
-NIM   : 253307068
+Nama  : Metha Ayu Kirani <br>
+NIM   : 253307068<br>
 Kelas : 3C
  
 ## 1. Masalah yang Diselesaikan
