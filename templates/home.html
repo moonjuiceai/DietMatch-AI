@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DietMatch AI - Healthy Food Recommendation</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+
+    <nav class="navbar">
+        <div class="logo">DietMatch<span>AI.</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/calculator/">Calculator</a>
+            <a href="/goals/">Diet Goals</a>
+            <a href="#about">About</a>
+        </div>
+
+        <a href="/calculator/" class="nav-button">Get Started</a>
+    </nav>
+
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="tag">YOUR HEALTHY LIFESTYLE PARTNER</span>
+            <h1>Eat Better,<br>Live <span>Healthier.</span></h1>
+            <p>
+                Temukan rekomendasi makanan sehat berdasarkan
+                kebutuhan nutrisi dan tujuan dietmu bersama DietMatch AI.
+            </p>
+            <a href="/calculator/" class="main-button">Explore Now →</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900" alt="Healthy food">
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-heading">
+            <span>DISCOVER YOUR HEALTHY JOURNEY</span>
+            <h2>What Is Your Goal?</h2>
+            <p>Pilih tujuan nutrisi yang ingin kamu capai.</p>
+        </div>
+
+        <div class="goal-container">
+            <div class="goal-card">
+                <div class="goal-icon">🥗</div>
+                <h3>Low Calorie</h3>
+                <p>Pilih makanan dengan kandungan kalori lebih rendah.</p>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-icon">🍗</div>
+                <h3>High Protein</h3>
+                <p>Temukan makanan dengan kandungan protein tinggi.</p>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-icon">🥑</div>
+                <h3>Balanced Diet</h3>
+                <p>Pilih makanan dengan kandungan gizi seimbang.</p>
+            </div>
+
+            <div class="goal-card">
+                <div class="goal-icon">🥦</div>
+                <h3>Low Fat</h3>
+                <p>Temukan makanan dengan kandungan lemak lebih rendah.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Healthy Food, Smarter Choices.</h2>
+        <p>
+            DietMatch AI membantu menemukan pilihan makanan
+            berdasarkan informasi kandungan nutrisi.
+        </p>
+    </section>
+
+    <footer>
+        <h3>DietMatch AI.</h3>
+        <p>Eat Healthy, Live Better.</p>
+        <small>© 2026 DietMatch AI. All Rights Reserved.</small>
+    </footer>
+
+</body>
+
+</html>

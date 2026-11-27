@@ -1,0 +1,574 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Recommendation - DietMatch AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            DietMatch<span>AI.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/calculator/">Calculator</a>
+            <a href="/goals/">Diet Goals</a>
+        </div>
+
+        <a href="/goals/" class="nav-button">
+            Change Goal
+        </a>
+
+    </nav>
+
+
+    <!-- RECOMMENDATION SECTION -->
+    <section class="recommendation-section">
+
+        <!-- HEADING -->
+        <div class="calculator-heading">
+
+            <span class="tag">YOUR PERSONALIZED FOOD MATCH</span>
+
+            <h1>
+                Food <span>Recommendation.</span>
+            </h1>
+
+            <p>
+                Temukan makanan yang sesuai dengan kebutuhan
+                dan tujuan diet kamu.
+            </p>
+
+        </div>
+
+
+        {% if error %}
+
+        <div class="selected-goal-message">
+
+            <div class="goal-icon">⚠️</div>
+
+            <h3>Belum dapat menampilkan rekomendasi.</h3>
+
+            <p>{{ error }}</p>
+
+        </div>
+
+
+        {% elif foods %}
+
+
+        <!-- PERSONAL SUMMARY -->
+        <div class="recommendation-summary">
+
+            <div class="summary-item">
+
+                <span>YOUR DAILY CALORIES</span>
+
+                <h2>
+                    {{ daily_calories|floatformat:0 }}
+                    <small>kcal</small>
+                </h2>
+
+                <p>Estimasi kebutuhan kalori harian</p>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>YOUR DIET GOAL</span>
+
+                <h2>{{ selected_goal }}</h2>
+
+                <p>Tujuan nutrisi pilihanmu</p>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>AI RECOMMENDATION</span>
+
+                <h2>{{ foods|length }} Foods</h2>
+
+                <p>Hasil pencarian menggunakan KNN</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD HEADING -->
+        <div class="food-result-heading">
+
+            <div>
+
+                <span class="tag">YOUR FOOD MATCHES</span>
+
+                <h2>
+                    Recommended <span>For You.</span>
+                </h2>
+
+                <p>
+                    Berikut makanan yang paling mendekati
+                    profil nutrisi tujuan diet kamu.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD GRID -->
+        <div class="recommendation-grid">
+
+            {% for food in foods %}
+
+            <!-- FOOD CARD CLICKABLE -->
+            <a href="{% url 'food_detail' food.id %}" class="food-card food-card-link">
+
+
+                <!-- FOOD IMAGE -->
+                <div class="food-image-wrapper">
+
+                    {% if food.image %}
+
+                    <img src="{{ food.image }}" alt="{{ food.name }}" class="food-image" loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+                    <div class="food-placeholder" style="display:none;">
+                        🥗
+                    </div>
+
+                    {% else %}
+
+                    <div class="food-placeholder">
+                        🥗
+                    </div>
+
+                    {% endif %}
+
+
+                    <span class="food-rank">
+                        MATCH #{{ forloop.counter }}
+                    </span>
+
+                </div>
+
+
+                <!-- FOOD CONTENT -->
+                <div class="food-content">
+
+                    <h3>{{ food.name }}</h3>
+
+                    <p class="food-description">
+                        Pilihan makanan berdasarkan profil
+                        nutrisi dan tujuan diet kamu.
+                    </p>
+
+
+                    <!-- NUTRITION INFORMATION -->
+                    <div class="nutrition-info">
+
+                        <div class="nutrition-item">
+
+                            <span>🔥</span>
+
+                            <strong>
+                                {{ food.calories|floatformat:1 }}
+                            </strong>
+
+                            <small>Calories</small>
+
+                        </div>
+
+
+                        <div class="nutrition-item">
+
+                            <span>🍗</span>
+
+                            <strong>
+                                {{ food.proteins|floatformat:1 }} g
+                            </strong>
+
+                            <small>Protein</small>
+
+                        </div>
+
+
+                        <div class="nutrition-item">
+
+                            <span>🥑</span>
+
+                            <strong>
+                                {{ food.fat|floatformat:1 }} g
+                            </strong>
+
+                            <small>Fat</small>
+
+                        </div>
+
+
+                        <div class="nutrition-item">
+
+                            <span>🌾</span>
+
+                            <strong>
+                                {{ food.carbohydrate|floatformat:1 }} g
+                            </strong>
+
+                            <small>Carbs</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DETAIL LABEL -->
+                    <div class="food-detail-label">
+                        View Food Details →
+                    </div>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- =====================================
+     NUTRITION ANALYTICS
+===================================== -->
+
+        <section class="nutrition-analytics">
+
+            <div class="analytics-heading">
+
+                <span class="tag">YOUR NUTRITION INSIGHTS</span>
+
+                <h2>Nutrition <span>Analytics.</span></h2>
+
+                <p>
+                    Lihat perbandingan kandungan nutrisi
+                    dari lima makanan rekomendasi DietMatch AI.
+                </p>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <!-- CALORIE CHART -->
+                <div class="analytics-card">
+
+                    <h3>🔥 Calorie Comparison</h3>
+
+                    <p>
+                        Perbandingan jumlah kalori setiap makanan.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="calorieChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- PROTEIN CHART -->
+                <div class="analytics-card">
+
+                    <h3>🍗 Protein Comparison</h3>
+
+                    <p>
+                        Perbandingan kandungan protein setiap makanan.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="proteinChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DATA DARI DJANGO -->
+        {{ foods|json_script:"food-data" }}
+
+        <!-- INFORMATION -->
+        <div class="recommendation-note">
+
+            <div class="note-icon">💡</div>
+
+            <div>
+
+                <h3>Why These Foods?</h3>
+
+                <p>
+                    DietMatch AI menggunakan algoritma
+                    K-Nearest Neighbors (KNN) untuk mencari
+                    makanan dengan karakteristik nutrisi
+                    yang paling mendekati profil diet kamu.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY STATE -->
+        <div class="selected-goal-message">
+
+            <div class="goal-icon">🥗</div>
+
+            <h3>Belum ada rekomendasi makanan.</h3>
+
+            <p>
+                Silakan periksa dataset dan coba kembali.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- BUTTONS -->
+        <div class="recommendation-footer">
+
+            <a href="/goals/" class="main-button">
+                Choose Another Goal →
+            </a>
+
+            <a href="/" class="back-home-button">
+                Back to Home
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>DietMatch AI.</h3>
+
+        <p>Eat Healthy, Live Better.</p>
+
+        <small>
+            © 2026 DietMatch AI. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+    <!-- CHART.JS LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const foodDataElement = document.getElementById("food-data");
+
+            if (!foodDataElement || typeof Chart === "undefined") {
+                return;
+            }
+
+            // MENGAMBIL DATA MAKANAN DARI DJANGO
+            const foods = JSON.parse(foodDataElement.textContent);
+
+            const foodNames = foods.map(food => food.name);
+
+            const calories = foods.map(food => food.calories);
+
+            const proteins = foods.map(food => food.proteins);
+
+
+            // =================================
+            // CALORIE CHART
+            // =================================
+
+            const calorieCanvas = document.getElementById("calorieChart");
+
+            if (calorieCanvas) {
+
+                new Chart(calorieCanvas, {
+
+                    type: "bar",
+
+                    data: {
+
+                        labels: foodNames,
+
+                        datasets: [{
+
+                            label: "Calories (kcal)",
+
+                            data: calories,
+
+                            backgroundColor: "#829777",
+
+                            borderRadius: 8,
+
+                            borderSkipped: false
+
+                        }]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        plugins: {
+
+                            legend: {
+                                display: false
+                            },
+
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return context.parsed.y + " kcal";
+                                    }
+                                }
+                            }
+
+                        },
+
+                        scales: {
+
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: "Calories (kcal)"
+                                }
+                            },
+
+                            x: {
+                                ticks: {
+                                    maxRotation: 45,
+                                    minRotation: 0
+                                }
+                            }
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+
+            // =================================
+            // PROTEIN CHART
+            // =================================
+
+            const proteinCanvas = document.getElementById("proteinChart");
+
+            if (proteinCanvas) {
+
+                new Chart(proteinCanvas, {
+
+                    type: "bar",
+
+                    data: {
+
+                        labels: foodNames,
+
+                        datasets: [{
+
+                            label: "Protein (g)",
+
+                            data: proteins,
+
+                            backgroundColor: "#b8a58a",
+
+                            borderRadius: 8,
+
+                            borderSkipped: false
+
+                        }]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+                        plugins: {
+
+                            legend: {
+                                display: false
+                            },
+
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        return context.parsed.y + " g protein";
+                                    }
+                                }
+                            }
+
+                        },
+
+                        scales: {
+
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: "Protein (g)"
+                                }
+                            },
+
+                            x: {
+                                ticks: {
+                                    maxRotation: 45,
+                                    minRotation: 0
+                                }
+                            }
+
+                        }
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

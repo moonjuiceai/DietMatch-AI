@@ -1,0 +1,237 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diet Goals - DietMatch AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            DietMatch<span>AI.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'reset_diet_goal' %}">Home</a>
+            <a href="/calculator/">Calculator</a>
+            <a href="/goals/">Diet Goals</a>
+        </div>
+
+        <a href="{% url 'reset_diet_goal' %}" class="nav-button">
+            Back Home
+        </a>
+
+    </nav>
+
+
+    <!-- DIET GOALS -->
+    <section class="goals-section">
+
+        <div class="calculator-heading">
+
+            <span class="tag">PERSONALIZE YOUR NUTRITION</span>
+
+            <h1>
+                Choose Your <span>Diet Goal.</span>
+            </h1>
+
+            <p>
+                Pilih tujuan nutrisi yang ingin kamu capai.
+            </p>
+
+        </div>
+
+
+        <!-- FORM PILIHAN DIET -->
+        <form method="POST" action="{% url 'goals' %}">
+
+            {% csrf_token %}
+
+            <div class="diet-goals-grid">
+
+                <!-- LOW CALORIE -->
+                <button
+                    type="submit"
+                    name="goal"
+                    value="low_calorie"
+                    class="diet-goal-card">
+
+                    <div class="goal-icon">🥗</div>
+
+                    <h3>Low Calorie</h3>
+
+                    <p>
+                        Menemukan makanan dengan kandungan
+                        kalori lebih rendah.
+                    </p>
+
+                    <span class="select-label">
+                        Pilih tujuan →
+                    </span>
+
+                </button>
+
+
+                <!-- HIGH PROTEIN -->
+                <button
+                    type="submit"
+                    name="goal"
+                    value="high_protein"
+                    class="diet-goal-card">
+
+                    <div class="goal-icon">🍗</div>
+
+                    <h3>High Protein</h3>
+
+                    <p>
+                        Menemukan makanan dengan kandungan
+                        protein relatif tinggi.
+                    </p>
+
+                    <span class="select-label">
+                        Pilih tujuan →
+                    </span>
+
+                </button>
+
+
+                <!-- BALANCED DIET -->
+                <button
+                    type="submit"
+                    name="goal"
+                    value="balanced_diet"
+                    class="diet-goal-card">
+
+                    <div class="goal-icon">🥑</div>
+
+                    <h3>Balanced Diet</h3>
+
+                    <p>
+                        Memilih makanan dengan komposisi
+                        nutrisi lebih seimbang.
+                    </p>
+
+                    <span class="select-label">
+                        Pilih tujuan →
+                    </span>
+
+                </button>
+
+
+                <!-- LOW FAT -->
+                <button
+                    type="submit"
+                    name="goal"
+                    value="low_fat"
+                    class="diet-goal-card">
+
+                    <div class="goal-icon">🥦</div>
+
+                    <h3>Low Fat</h3>
+
+                    <p>
+                        Menemukan makanan dengan kandungan
+                        lemak relatif rendah.
+                    </p>
+
+                    <span class="select-label">
+                        Pilih tujuan →
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- HASIL PILIHAN DIET -->
+        {% if selected_goal %}
+
+        <div class="selected-goal-message" id="successNotification">
+
+            <div class="goal-icon">🎉</div>
+
+            <h3>
+                Yeay! Tujuan diet berhasil dipilih!
+            </h3>
+
+            <p>
+                Tujuan pilihanmu:
+                <strong>{{ selected_goal }}</strong>
+            </p>
+
+            <p>
+                Preferensi diet kamu sudah tersimpan.
+                Selanjutnya sistem dapat menggunakan pilihan
+                ini untuk memberikan rekomendasi makanan.
+            </p>
+
+            <!-- BUTTON RECOMMENDATION -->
+            <div class="recommendation-button-wrapper">
+
+                <a href="{% url 'recommendations' %}" class="main-button">
+                    See My Food Recommendations →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>DietMatch AI.</h3>
+
+        <p>Eat Healthy, Live Better.</p>
+
+        <small>
+            © 2026 DietMatch AI. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+    <!-- AUTO SCROLL NOTIFICATION -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const notification = document.getElementById(
+                "successNotification"
+            );
+
+            if (notification) {
+
+                setTimeout(function () {
+
+                    notification.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                }, 300);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

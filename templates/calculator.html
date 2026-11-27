@@ -1,0 +1,166 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator - DietMatch AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            DietMatch<span>AI.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/calculator/">Calorie Calculator</a>
+            <a href="/goals/">Diet Goals</a>
+        </div>
+
+        <a href="/" class="nav-button" onclick="sessionStorage.setItem('resetCalculator', 'true')">
+            Back Home
+        </a>
+
+    </nav>
+
+
+    <section class="calculator-section">
+        <div class="calculator-heading">
+            <span class="tag">KNOW YOUR DAILY NUTRITION</span>
+            <h1>Calorie <span>Calculator.</span></h1>
+            <p>Masukkan informasi tubuhmu untuk mengetahui estimasi kebutuhan kalori harian.</p>
+        </div>
+
+        <div class="calculator-card">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <select name="gender" required>
+                        <option value="">Pilih jenis kelamin</option>
+                        <option value="male">Laki-laki</option>
+                        <option value="female">Perempuan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Usia (tahun)</label>
+                    <input type="number" name="age" min="18" max="100" placeholder="Contoh: 21" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Berat Badan (kg)</label>
+                        <input type="number" name="weight" min="20" max="300" step="0.1" placeholder="Contoh: 55"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tinggi Badan (cm)</label>
+                        <input type="number" name="height" min="100" max="250" step="0.1" placeholder="Contoh: 160"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tingkat Aktivitas</label>
+                    <select name="activity" required>
+                        <option value="">Pilih aktivitas</option>
+                        <option value="1.2">Jarang berolahraga</option>
+                        <option value="1.375">Aktivitas ringan (1-3 hari/minggu)</option>
+                        <option value="1.55">Aktivitas sedang (3-5 hari/minggu)</option>
+                        <option value="1.725">Aktivitas berat (6-7 hari/minggu)</option>
+                        <option value="1.9">Aktivitas sangat berat</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-button">
+                    Calculate My Calories →
+                </button>
+            </form>
+
+            {% if result %}
+            <div class="result-box" id="calorieResult">
+
+                <span>YOUR ESTIMATED DAILY CALORIES</span>
+
+                <h2>{{ result }} kcal</h2>
+
+                <p>
+                    Estimasi kebutuhan kalori harian berdasarkan
+                    data yang kamu masukkan.
+                </p>
+
+            </div>
+
+            <!-- BUTTON MENUJU DIET GOALS -->
+            <div class="goals-button-wrapper">
+
+                <p>Sudah tahu kebutuhan kalorimu?</p>
+
+                <a href="{% url 'goals' %}" class="goals-button">
+                    Choose Your Diet Goal →
+                </a>
+
+            </div>
+            {% endif %}
+
+
+            {% if error %}
+            <p class="error-message">{{ error }}</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer>
+        <h3>DietMatch AI.</h3>
+        <p>Eat Healthy, Live Better.</p>
+        <small>© 2026 DietMatch AI</small>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const shouldReset = sessionStorage.getItem("resetCalculator");
+
+            if (shouldReset === "true") {
+
+                // Mengosongkan seluruh input kalkulator
+                const form = document.querySelector(".calculator-card form");
+
+                if (form) {
+                    form.reset();
+                }
+
+                // Menghilangkan hasil kalori sebelumnya
+                const result = document.querySelector(".result-box");
+
+                if (result) {
+                    result.remove();
+                }
+
+                // Menghilangkan tombol menuju Diet Goals
+                const goalsButton = document.querySelector(".goals-button-wrapper");
+
+                if (goalsButton) {
+                    goalsButton.remove();
+                }
+
+                // Menghapus tanda reset
+                sessionStorage.removeItem("resetCalculator");
+            }
+
+        });
+    </script>
+</body>
+
+</html>

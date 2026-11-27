@@ -1,0 +1,157 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ food.name }} - DietMatch AI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        DietMatch<span>AI.</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/calculator/">Calculator</a>
+        <a href="/goals/">Diet Goals</a>
+    </div>
+
+    <a href="{% url 'recommendations' %}" class="nav-button">
+        Back to Results
+    </a>
+
+</nav>
+
+
+<section class="food-detail-section">
+
+    <div class="food-detail-container">
+
+        <div class="food-detail-image">
+
+            {% if food.image %}
+
+                <img
+                    src="{{ food.image }}"
+                    alt="{{ food.name }}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="food-detail-placeholder" style="display:none;">
+                    🥗
+                </div>
+
+            {% else %}
+
+                <div class="food-detail-placeholder">
+                    🥗
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="food-detail-content">
+
+            <span class="tag">PERSONALIZED FOOD MATCH</span>
+
+            <h1>{{ food.name }}</h1>
+
+            <p class="food-detail-description">
+                Makanan ini termasuk dalam hasil rekomendasi
+                DietMatch AI berdasarkan tujuan diet:
+                <strong>{{ selected_goal }}</strong>.
+            </p>
+
+
+            <div class="food-detail-calories">
+
+                <span>TOTAL CALORIES</span>
+
+                <h2>
+                    {{ food.calories|floatformat:1 }}
+                    <small>kcal</small>
+                </h2>
+
+            </div>
+
+
+            <h3 class="nutrition-heading">
+                Nutritional Information
+            </h3>
+
+
+            <div class="food-detail-nutrition">
+
+                <div class="detail-nutrition-item">
+                    <span>🍗</span>
+                    <strong>{{ food.proteins|floatformat:1 }} g</strong>
+                    <small>Protein</small>
+                </div>
+
+                <div class="detail-nutrition-item">
+                    <span>🥑</span>
+                    <strong>{{ food.fat|floatformat:1 }} g</strong>
+                    <small>Fat</small>
+                </div>
+
+                <div class="detail-nutrition-item">
+                    <span>🌾</span>
+                    <strong>{{ food.carbohydrate|floatformat:1 }} g</strong>
+                    <small>Carbohydrate</small>
+                </div>
+
+            </div>
+
+
+            <div class="food-detail-note">
+
+                <strong>Why this food?</strong>
+
+                <p>
+                    Sistem KNN memilih makanan ini berdasarkan
+                    kedekatan karakteristik nutrisi dengan
+                    profil diet yang kamu pilih.
+                </p>
+
+            </div>
+
+
+            <div class="food-detail-buttons">
+
+                <a href="{% url 'recommendations' %}" class="main-button">
+                    ← Back to Recommendations
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <h3>DietMatch AI.</h3>
+
+    <p>Eat Healthy, Live Better.</p>
+
+    <small>© 2026 DietMatch AI. All Rights Reserved.</small>
+
+</footer>
+
+</body>
+</html>
